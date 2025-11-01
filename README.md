@@ -2,20 +2,19 @@
 
 This is the Move smart contract for the SocialFi Platform on Aptos blockchain.
 
-## Prerequisites
+ Prerequisites
 
 1. Install Aptos CLI: https://aptos.dev/tools/aptos-cli/
 2. Initialize Aptos profile: `aptos init`
+ Deployment
 
-## Deployment
-
-### 1. Compile the Contract
+ 1. Compile the Contract
 
 ```bash
 aptos move compile --named-addresses socialfi=default
 ```
 
-### 2. Deploy to Testnet
+ 2. Deploy to Testnet
 
 ```bash
 aptos move publish --named-addresses socialfi=default --profile default
@@ -28,7 +27,7 @@ chmod +x scripts/deploy.sh
 ./scripts/deploy.sh [profile_name]
 ```
 
-### 3. Initialize the Platform
+ 3. Initialize the Platform
 
 After deployment, initialize the platform:
 
@@ -43,7 +42,7 @@ chmod +x scripts/initialize.sh
 ./scripts/initialize.sh [profile_name] [platform_address]
 ```
 
-### 4. Create User Profile
+ 4. Create User Profile
 
 Users need to create their profile before posting:
 
@@ -56,9 +55,9 @@ aptos move run \
   --profile default
 ```
 
-## Contract Functions
+Contract Functions
 
-### Entry Functions (Transactions)
+Entry Functions (Transactions)
 
 - `initialize(admin: &signer)` - Initialize platform (admin only)
 - `create_profile(user: &signer, username, bio, avatar_uri)` - Create user profile
@@ -68,13 +67,13 @@ aptos move run \
 - `share_post(user: &signer, post_id, platform_addr)` - Share a post
 - `tip_post(tipper: &signer, post_id, amount, platform_addr)` - Tip a post
 
-### View Functions (Read-only)
+ View Functions (Read-only)
 
 - `get_user_profile(user_addr)` - Get user profile
 - `get_post(post_id, platform_addr)` - Get post details
 - `get_platform_stats(platform_addr)` - Get platform statistics
 
-## Environment Variables
+Environment Variables
 
 After deployment, update your `.env` file in the backend:
 
@@ -82,9 +81,10 @@ After deployment, update your `.env` file in the backend:
 PLATFORM_ADDRESS=<deployed_address>
 ```
 
-## Testing
+
 
 ```bash
 aptos move test
 ```
+
 
